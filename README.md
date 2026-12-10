@@ -4,6 +4,11 @@
 **Slides:** https://cyber-lucky99.github.io/bd-command-center-demo/deck (arrow keys to move)  
 **30-second tour:** [docs/demo-tour.mp4](docs/demo-tour.mp4)
 
+
+https://github.com/user-attachments/assets/f6a1c62d-0d77-4ee1-94f9-d878a2d181e2
+
+
+
 A business-development command center I built during my Fall 2026 internship at RoboForce, rebuilt here on sample data so anyone can click around. Every company, person, deal and number in this repo is invented.
 
 ## What the real one did
