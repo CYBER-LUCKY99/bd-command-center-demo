@@ -202,12 +202,13 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba
 .post.risk::before{border-color:var(--bad)}.post.win::before,.post.milestone::before{border-color:var(--ok)}
 .post-d{font-size:12px;color:var(--faint);display:flex;gap:8px;align-items:center}.post-h{font-weight:500;margin:3px 0;color:var(--fg)}
 /* setup wizard */
-dialog.setup{width:min(44rem,calc(100vw - 2rem));max-height:min(52rem,calc(100vh - 2rem))}
-.su-h{padding:28px 28px 8px}
-.su-h h3{font-weight:400;font-size:32px;letter-spacing:-.02em;margin:0 0 6px}
+dialog.setup{width:min(44rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);overflow:auto;display:block}
+dialog.setup[open]{display:block}
+.su-h{padding:24px 28px 6px}
+.su-h h3{font-weight:400;font-size:28px;letter-spacing:-.02em;margin:0 0 4px}
 .su-steps{display:flex;gap:4px;padding:0 28px 16px}
 .su-steps i{flex:1;height:2px;background:var(--line)}.su-steps i.on{background:var(--accent-hi)}
-.su-body{overflow:auto;padding:8px 28px 20px;flex:1}
+.su-body{padding:8px 28px 20px}
 .su-body p{margin:0 0 12px;color:var(--muted);font-size:14px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:10px;margin:10px 0 16px}
 .opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px;display:flex;flex-direction:column;gap:4px;background:var(--panel);transition:border-color .15s}
