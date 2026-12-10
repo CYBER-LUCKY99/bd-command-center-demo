@@ -1,7 +1,8 @@
 # BD Command Center · public demo
 
 **Live demo:** https://cyber-lucky99.github.io/bd-command-center-demo  
-**Slides:** https://cyber-lucky99.github.io/bd-command-center-demo/deck (arrow keys to move)
+**Slides:** https://cyber-lucky99.github.io/bd-command-center-demo/deck (arrow keys to move)  
+**30-second tour:** [docs/demo-tour.mp4](docs/demo-tour.mp4)
 
 A business-development command center I built during my Fall 2026 internship at RoboForce, rebuilt here on sample data so anyone can click around. Every company, person, deal and number in this repo is invented.
 
@@ -23,7 +24,8 @@ Behind it, scheduled AI agents ran every morning before anyone logged in: sync t
 
 ## What this demo is
 
-- One static page: `index.html`, `app.js`, `data.js`. No build step, no framework, no dependencies.
+- One static page: `index.html`, `app.js`, `data.js`, `setup.js`. No build step, no framework, no dependencies.
+- Opens with a setup flow: load a HubSpot deals export (CSV), paste a table, or keep the sample data; name your company; add your competitors. Everything stays in your browser.
 - `data.js` holds the sample dataset in the same shape the live queries returned.
 - Everything interactive works: stage and vertical filters, sortable and searchable deal table, account cards, the ROI calculator, dark mode.
 
