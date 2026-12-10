@@ -50,4 +50,4 @@ HubSpot CRM administration and migration · SQL on CRM data · MCP connectors ·
 
 ---
 
-Sujas Nahar · [LinkedIn](https://www.linkedin.com/in/sujasnahar) · sujasnahar09@gmail.com
+Sujas Nahar · [LinkedIn](https://www.linkedin.com/in/sujasnahar18) · sujasnahar09@gmail.com
