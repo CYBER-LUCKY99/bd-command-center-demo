@@ -1,0 +1,128 @@
+section{
+  --bg:#080808; --bg2:#0D0F14; --card:#101114; --line:#2A2C31;
+  --text:#F2F2F2; --dim:#B4B6BA; --faint:#7C8187; --blue:#144CF4; --blue-hi:#6E93FF;
+  padding:128px 128px 160px; background:#080808; color:#F2F2F2;
+  font-family:'Figtree',Arial,sans-serif; font-weight:300;
+}
+section.alt{background:#0D0F14}
+section.statement{background:#144CF4; padding:128px}
+section.full{padding:128px}
+
+h1{font-size:120px; font-weight:400; line-height:1.04; letter-spacing:-0.02em; margin:0}
+h2{font-size:72px; font-weight:400; line-height:1.1; letter-spacing:-0.02em; margin:0 0 48px}
+h3{font-size:32px; font-weight:600; line-height:1.25; margin:0 0 12px; color:#F2F2F2}
+.eyebrow{font-family:'Geist Mono','Courier New',monospace; font-size:24px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:#6E93FF; margin:0 0 24px}
+.statement .eyebrow{color:#DCE5FF}
+.lede{font-size:44px; line-height:1.3; color:#F2F2F2; margin:0}
+.body{font-size:32px; line-height:1.4; color:#B4B6BA; margin:0}
+.small{font-size:24px; line-height:1.45; color:#B4B6BA; margin:0}
+.mono{font-family:'Geist Mono','Courier New',monospace; font-size:24px; letter-spacing:0.08em; text-transform:uppercase; color:#7C8187; margin:0}
+.hi{color:#6E93FF}
+.white{color:#F2F2F2}
+
+.foot{position:absolute; left:128px; bottom:64px; width:1664px; display:flex; justify-content:space-between; font-family:'Geist Mono','Courier New',monospace; font-size:24px; letter-spacing:0.08em; text-transform:uppercase; color:#7C8187}
+.foot p{margin:0}
+
+.cards{display:flex; gap:24px}
+.card{flex:1; background:#101114; border:1px solid #2A2C31; border-radius:16px; padding:32px}
+.card .small{margin-top:8px}
+.card .num{font-size:72px; font-weight:400; letter-spacing:-0.02em; line-height:1.1; color:#F2F2F2; margin:0 0 8px}
+.card .tag{font-family:'Geist Mono','Courier New',monospace; font-size:24px; letter-spacing:0.1em; text-transform:uppercase; color:#6E93FF; margin:0 0 16px}
+.card.blue{background:#101B45; border-color:#144CF4}
+
+.cols{display:flex; gap:64px}
+.col{flex:1}
+
+.ph{border:2px dashed #3D5199; background:#0C1022; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px}
+.ph .phtitle{font-size:32px; font-weight:600; color:#DCE5FF; margin:0 0 8px}
+.ph .phnote{font-size:24px; line-height:1.4; color:#9DB2F5; margin:0}
+
+.shot{border-radius:16px; border:1px solid #2A2C31; background:#F2F2F2; object-fit:contain}
+
+.rows{display:flex; flex-direction:column; gap:10px}
+.row{display:flex; align-items:center; gap:24px}
+.row .lbl{width:420px; font-size:24px; color:#F2F2F2; margin:0}
+.row .val{font-size:24px; font-weight:600; color:#F2F2F2; margin:0}
+.bar{height:36px; border-radius:6px; background:#144CF4}
+.bar.grey{background:#4A4D52}
+
+.vbars{display:flex; align-items:flex-end; gap:32px; height:440px; border-bottom:1px solid #2A2C31}
+.vcol{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:10px}
+.vcol .val{font-size:24px; font-weight:600; color:#F2F2F2; margin:0}
+.vbar{width:100%; border-radius:8px 8px 0 0; background:#4A4D52}
+.vbar.on{background:#144CF4}
+.vlabels{display:flex; gap:32px; margin-top:14px}
+.vlabels p{flex:1; text-align:center; font-family:'Geist Mono','Courier New',monospace; font-size:24px; color:#B4B6BA; margin:0}
+
+table{width:100%; border-collapse:collapse}
+th{font-family:'Geist Mono','Courier New',monospace; font-size:24px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:#7C8187; text-align:left; padding:0 16px 14px 0; border-bottom:1px solid #2A2C31}
+td{font-size:24px; line-height:1.35; color:#B4B6BA; padding:14px 16px 14px 0; border-bottom:1px solid #2A2C31; vertical-align:top}
+td.name{color:#F2F2F2; font-weight:600}
+
+.flow{display:flex; align-items:stretch; gap:16px}
+.step{flex:1; background:#101114; border:1px solid #2A2C31; border-radius:16px; padding:28px}
+.step.on{background:#101B45; border-color:#144CF4}
+.arrow{align-self:center; font-size:44px; color:#6E93FF; margin:0}
+
+.agenda{display:flex; flex-direction:column}
+.arow{display:flex; align-items:baseline; gap:40px; padding:26px 0; border-top:1px solid #2A2C31}
+.arow .n{font-family:'Geist Mono','Courier New',monospace; font-size:32px; color:#6E93FF; width:90px; margin:0}
+.arow .t{font-size:44px; font-weight:400; color:#F2F2F2; width:640px; margin:0}
+.arow .d{font-size:24px; line-height:1.4; color:#B4B6BA; flex:1; margin:0}
+
+.rise{animation:rise 0.5s both}
+.d1{animation-delay:0.1s}.d2{animation-delay:0.2s}.d3{animation-delay:0.3s}.d4{animation-delay:0.4s}
+@keyframes rise{from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none}}
+
+.photo{object-fit:cover; border-radius:16px}
+.tabrow{display:flex; gap:20px; padding:11px 0; border-top:1px solid #2A2C31}
+.tabrow .k{width:240px; font-size:24px; font-weight:600; color:#F2F2F2; margin:0}
+.tabrow .v{flex:1; font-size:24px; color:#B4B6BA; margin:0}
+
+section.glam{background:radial-gradient(ellipse 1000px 760px at 68% 55%, #10225F 0%, #0A1230 45%, #080808 100%); padding:128px}
+.glam h1{font-size:80px; line-height:1.05}
+.glam .lede{font-size:32px; color:#B4B6BA; margin-top:32px}
+.chips{display:flex; flex-wrap:wrap; gap:14px; margin-top:56px}
+.chip{font-size:24px; font-weight:500; color:#DCE5FF; background:#101530; border:1px solid #2B3B78; border-radius:999px; padding:10px 22px; margin:0}
+.chip.on{background:#144CF4; border-color:#144CF4; color:#F2F2F2}
+.glamshot{position:absolute; right:-110px; top:140px; width:1300px; height:845px; object-fit:contain}
+.glam .glamshot{animation:glamin 0.8s both 0.15s}
+@keyframes glamin{from{opacity:0; transform:translateX(60px) scale(0.97)} to{opacity:1; transform:none}}
+
+/* Part 3: growth marketing */
+section.glow{background:radial-gradient(circle at 34% 62%, #10245F 0%, #0A1230 36%, #080808 72%)}
+section.glow2{background:radial-gradient(circle at 26% 34%, #12297A 0%, #0A1230 34%, #080808 70%)}
+.d5{animation-delay:0.5s}.d6{animation-delay:0.6s}.d7{animation-delay:0.7s}.d8{animation-delay:0.8s}.d9{animation-delay:0.9s}
+.gfa{animation:gfa 0.9s both}
+@keyframes gfa{from{opacity:0; transform:translateY(40px)}}
+.gfade{animation:gfade 0.8s both 0.9s}
+.gfade0{animation:gfade 0.8s both 0.1s}
+@keyframes gfade{from{opacity:0}}
+.gband{position:absolute; width:400px; text-align:center}
+.gband .t{font-family:'Geist Mono','Courier New',monospace; font-size:24px; letter-spacing:0.12em; text-transform:uppercase; color:#DCE5FF; margin:0}
+.gband .s{font-size:36px; font-weight:600; line-height:1.15; color:#F2F2F2; margin:0}
+.gband.dark .t{color:#0B1E5C}
+.gband.dark .s{color:#06102E}
+.glbl{position:absolute; width:532px}
+.glbl .k{font-size:30px; font-weight:600; line-height:1.3; color:#F2F2F2; margin:0}
+.glbl .v{font-size:24px; line-height:1.45; color:#B4B6BA; margin:4px 0 0}
+.gax{position:absolute; font-family:'Geist Mono','Courier New',monospace; font-size:24px; letter-spacing:0.1em; text-transform:uppercase; color:#7C8187; margin:0}
+.gcall{position:absolute; font-size:28px; font-weight:600; line-height:1.3; margin:0}
+.gul{margin:12px 0 0; padding-left:30px; font-size:24px; line-height:1.45; color:#DCE5FF}
+.gpill{margin:0; font-size:28px; line-height:1.3; color:#F2F2F2; background:#144CF4; border-radius:16px; padding:18px 26px}
+.gstat{display:flex; align-items:center; gap:28px; padding:16px 0; border-top:1px solid #2A2C31}
+.gstat .gn{flex:none; width:200px; font-size:64px; font-weight:400; letter-spacing:-0.02em; line-height:1.05; color:#6E93FF; margin:0}
+.gstat .gl{font-size:24px; line-height:1.45; color:#B4B6BA; margin:0}
+.gphase{flex:1; border-radius:20px; padding:32px; background:#101114; border:1px solid #2A2C31}
+.gphase.live{background:#101B45; border-color:#144CF4}
+.gphase.now{border:2px solid #6E93FF; box-shadow:0 0 56px rgba(20,76,244,0.40)}
+.gphase.next{background:#0B0D12; border:2px dashed #3D5199}
+.gphase .gph{font-family:'Geist Mono','Courier New',monospace; font-size:24px; letter-spacing:0.1em; text-transform:uppercase; color:#6E93FF; margin:0 0 14px}
+.ghere{position:absolute; margin:0; font-family:'Geist Mono','Courier New',monospace; font-size:24px; letter-spacing:0.1em; text-transform:uppercase; color:#06102E; background:#DCE5FF; border-radius:999px; padding:6px 18px}
+.mega{font-size:300px; font-weight:600; letter-spacing:-0.04em; line-height:0.9; white-space:nowrap; margin:0; color:#6E93FF; background:linear-gradient(180deg,#F2F5FF 0%,#7E9CFF 55%,#144CF4 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+.cnt { animation: count 1.4s ease-out both }
+.gchips{display:flex; flex-direction:column; align-items:flex-start; gap:18px}
+.gchip{margin:0; font-size:40px; font-weight:600; line-height:1.2; color:#F2F2F2; background:#101530; border:1px solid #2B3B78; border-radius:999px; padding:14px 34px}
+.gchip.on{background:#144CF4; border-color:#144CF4}

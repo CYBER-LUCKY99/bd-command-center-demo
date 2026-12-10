@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building the BD engine · Sujas Nahar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;background:#080808;height:100%;overflow:hidden}
+#stage{position:relative;width:100vw;height:100vh}
+.slide{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;display:none}
+.slide.cur{display:block}
+.slide section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.slide section *{box-sizing:border-box}
+aside{display:none}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-family:'Geist Mono','Courier New',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7C8187;z-index:9}
+#nav button{all:unset;cursor:pointer;color:#B4B6BA;padding:4px 10px;border:1px solid #2A2C31;border-radius:999px}
+#nav button:hover{color:#F2F2F2;border-color:#6E93FF}
+#dots{display:flex;gap:6px}#dots i{width:18px;height:2px;background:#2A2C31}#dots i.on{background:#6E93FF}
+@media print{html,body{overflow:visible;height:auto}#nav{display:none}#stage{width:1920px;height:auto}.slide{display:block;position:relative;left:0;top:0;transform:none;page-break-after:always;break-after:page}.rise,.gfa,.gfade,.gfade0,.glam .glamshot{animation:none!important;opacity:1!important;transform:none!important}}
+.noanim .rise,.noanim .gfa,.noanim .gfade,.noanim .gfade0,.noanim .glam .glamshot{animation:none!important;opacity:1!important;transform:none!important}
+.stat3{display:flex;gap:24px;margin-top:40px}
+.stat3 .card .num{color:#6E93FF}
+.sample{position:absolute;right:128px;bottom:64px;font-family:'Geist Mono','Courier New',monospace;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#7C8187;margin:0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<div class="slide"><section id="cover" class="full glow2">
+<div style="position:absolute;left:128px;top:300px;width:1300px">
+<p class="eyebrow">RoboForce · Fall 2026 internship</p>
+<h1>Building the BD engine</h1>
+<p class="lede" style="margin-top:40px;color:#DADADA;width:1100px">How an inbox and a spreadsheet became a CRM, a command center and a set of AI agents that run every morning.</p>
+</div>
+<div class="foot"><p>Sujas Nahar · Business Development</p><p>Public version · sample data</p></div>
+</section></div>
+
+<div class="slide"><section id="start" class="alt">
+<p class="eyebrow">The starting point</p>
+<h2>Customer history lived in two places that never talked</h2>
+<div class="flow">
+<div class="step rise d1" style="padding:40px"><p class="mono" style="margin-bottom:16px">Source 1</p><h3>A founder’s inbox</h3><p class="body" style="font-size:28px">Every customer email thread lived in one person’s mail. To pick up a conversation, you asked for a forward.</p></div>
+<div class="step rise d2" style="padding:40px"><p class="mono" style="margin-bottom:16px">Source 2</p><h3>A hand-updated spreadsheet</h3><p class="body" style="font-size:28px">The deal tracker the team updated by hand. Stages drifted, amounts went stale, and nobody could answer “what’s happening in BD right now?”</p></div>
+</div>
+<p class="lede rise d3" style="margin-top:56px;color:#B4B6BA">The ask when I joined in September: <span class="white">make business development easier to run.</span></p>
+<div class="foot"><p>01 · The starting point</p></div>
+</section></div>
+
+<div class="slide"><section id="agenda" class="alt">
+<p class="eyebrow">What I built</p>
+<h2>Three systems, stacked on each other</h2>
+<div class="agenda">
+<div class="arow rise d1"><p class="n">01</p><p class="t">HubSpot CRM</p><p class="d">One record per company, person and deal. Migrated every email thread and the tracker; a daily two-way sync keeps them in step.</p></div>
+<div class="arow rise d2"><p class="n">02</p><p class="t">BD Command Center</p><p class="d">A seven-tab dashboard the team works from: live pipeline, events, news, competitors, ICP targets and an ROI model.</p></div>
+<div class="arow rise d3"><p class="n">03</p><p class="t">Growth marketing</p><p class="d">Website interest lands in the CRM on its own, in segments the team can email with one click.</p></div>
+<div class="arow rise d4" style="border-bottom:1px solid #2A2C31"><p class="n">04</p><p class="t">Buy or build</p><p class="d">Five vendor evaluations, and why we built enrichment in-house.</p></div>
+</div>
+<div class="foot"><p>Sujas Nahar · Building the BD engine</p></div>
+</section></div>
+
+<div class="slide"><section id="migration" class="alt">
+<p class="eyebrow">01 · HubSpot CRM</p>
+<h2>Two scattered sources became one pipeline</h2>
+<div class="flow">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div class="step rise d1" style="flex:none"><p class="mono" style="margin-bottom:12px">Source 1</p><h3>Founder’s inbox</h3><p class="small">Customer email threads, month by month.</p></div>
+<div class="step rise d2" style="flex:none"><p class="mono" style="margin-bottom:12px">Source 2</p><h3>BD spreadsheet</h3><p class="small">The deal tracker, updated by hand.</p></div>
+</div>
+<p class="arrow">→</p>
+<div class="step on rise d3" style="flex:1.2">
+<p class="mono" style="margin-bottom:12px;color:#9DB2F5">HubSpot</p>
+<h3>One record per company, person and deal</h3>
+<div class="cards" style="gap:12px;margin-top:20px">
+<div class="card" style="padding:20px"><h3>5×</h3><p class="small">more contacts than before September</p></div>
+<div class="card" style="padding:20px"><h3>9×</h3><p class="small">more companies in the CRM</p></div>
+</div>
+<p class="small" style="margin-top:20px;color:#DCE5FF">Every thread on the right contact; the tracker now lives as deals.</p>
+</div>
+<p class="arrow">→</p>
+<div class="step rise d4" style="flex:1"><p class="mono" style="margin-bottom:12px">What it gives us</p><h3>A pipeline that explains itself</h3><p class="small">Every deal in a stage, its emails on the record, and the tracker kept in step by a daily two-way sync. Anyone can pick up any conversation.</p></div>
+</div>
+<div class="foot"><p>01 · HubSpot CRM</p></div>
+</section></div>
+
+<div class="slide"><section id="growth">
+<p class="eyebrow">01 · CRM growth</p>
+<h2>Four in five contacts arrived after I joined</h2>
+<div class="cols">
+<div class="col" style="flex:1.5">
+<div class="vbars">
+<div class="vcol rise d1"><p class="val">60</p><div class="vbar" style="height:52px"></div></div>
+<div class="vcol rise d1"><p class="val">26</p><div class="vbar" style="height:22px"></div></div>
+<div class="vcol rise d2"><p class="val">23</p><div class="vbar" style="height:20px"></div></div>
+<div class="vcol rise d2"><p class="val">125</p><div class="vbar" style="height:108px"></div></div>
+<div class="vcol rise d3"><p class="val">177</p><div class="vbar on" style="height:153px"></div></div>
+<div class="vcol rise d3"><p class="val">307</p><div class="vbar on" style="height:266px"></div></div>
+<div class="vcol rise d4"><p class="val">502</p><div class="vbar on" style="height:400px"></div></div>
+</div>
+<div class="vlabels"><p>May</p><p>Jun</p><p>Jul</p><p>Aug</p><p>Sep</p><p>Oct</p><p>Nov</p></div>
+<p class="mono" style="margin-top:24px">New CRM contacts per month, 2026</p>
+</div>
+<div class="col">
+<div class="gstat rise d2"><p class="gn">80%</p><p class="gl">of all contacts in the CRM were created from September on</p></div>
+<div class="gstat rise d3" style="border-bottom:1px solid #2A2C31"><p class="gn">2.5×</p><p class="gl">November alone added more contacts than the whole CRM held in August</p></div>
+<p class="small" style="margin-top:32px">Grey bars are before I joined. Blue bars are the migration plus new inbound, event and research contacts.</p>
+</div>
+</div>
+<div class="foot"><p>01 · HubSpot CRM</p></div>
+</section></div>
+
+<div class="slide"><section id="dash-hero" class="glam">
+<div style="position:absolute;left:128px;top:250px;width:700px">
+<p class="eyebrow">02 · BD Command Center</p>
+<h1>Everything BD needs, on one page</h1>
+<p class="lede">Seven tabs, refreshed every morning before anyone logs in.</p>
+<div class="chips">
+<p class="chip on">Highlights</p><p class="chip">Pipeline</p><p class="chip">Events</p><p class="chip">News &amp; congrats</p><p class="chip">Competitors</p><p class="chip">ICP</p><p class="chip">ROI</p>
+</div>
+</div>
+<div class="glamshot" style="right:-140px;top:140px;width:1080px;height:800px"><div style="width:1079px;height:801px;overflow:hidden;border-radius:16px;border:1px solid #2A2C31;background:#080808;box-shadow:0 30px 80px rgba(0,0,0,.6)"><iframe src="../index.html?embed#overview" title="BD Command Center" style="width:1400px;height:1040px;border:0;transform:scale(0.771);transform-origin:0 0;pointer-events:none" loading="eager"></iframe></div></div>
+<p class="sample">Screenshots show sample data</p>
+</section></div>
+
+<div class="slide"><section id="pipeline">
+<p class="eyebrow">02 · Pipeline</p>
+<h2>A live funnel, straight from the CRM</h2>
+<div class="cols" style="gap:56px">
+<div class="rise d1" style="flex:none;width:1000px"><div style="width:999px;height:585px;overflow:hidden;border-radius:16px;border:1px solid #2A2C31;background:#080808;"><iframe src="../index.html?embed#pipeline" title="BD Command Center" style="width:1400px;height:820px;border:0;transform:scale(0.714);transform-origin:0 0;pointer-events:none" loading="eager"></iframe></div></div>
+<div class="col">
+<div class="tabrow rise d1" style="flex-direction:column;gap:6px"><p class="k" style="width:auto">Live via MCP</p><p class="v">SQL queries run against HubSpot every time the page opens. Every number shows its source.</p></div>
+<div class="tabrow rise d2" style="flex-direction:column;gap:6px"><p class="k" style="width:auto">Account cards</p><p class="v">Click a company: deal scenario, market intel, risks and ROI in one place.</p></div>
+<div class="tabrow rise d3" style="flex-direction:column;gap:6px;border-bottom:1px solid #2A2C31"><p class="k" style="width:auto">Filter anything</p><p class="v">By stage, by vertical, by search. Tiles, charts and the deal table all follow.</p></div>
+</div>
+</div>
+<div class="foot"><p>02 · BD Command Center</p><p>Sample data</p></div>
+</section></div>
+
+<div class="slide"><section id="roi" class="alt">
+<p class="eyebrow">02 · ROI</p>
+<h2>An ROI model for every customer</h2>
+<div class="cols" style="gap:56px">
+<div class="rise d1" style="flex:none;width:1000px"><div style="width:999px;height:585px;overflow:hidden;border-radius:16px;border:1px solid #2A2C31;background:#080808;"><iframe src="../index.html?embed#roi" title="BD Command Center" style="width:1400px;height:820px;border:0;transform:scale(0.714);transform-origin:0 0;pointer-events:none" loading="eager"></iframe></div></div>
+<div class="col">
+<div class="gstat rise d2"><p class="gn">14</p><p class="gl">use cases across solar, oil &amp; gas, mining, data centers and more</p></div>
+<div class="gstat rise d3"><p class="gn">2</p><p class="gl">parts: the customer’s savings on one job, then what we can win from them per year</p></div>
+<div class="gstat rise d4" style="border-bottom:1px solid #2A2C31"><p class="gn">All</p><p class="gl">open deals sized automatically from the numbers we know about each one</p></div>
+</div>
+</div>
+<div class="foot"><p>02 · BD Command Center</p><p>Sample data</p></div>
+</section></div>
+
+<div class="slide"><section id="automations" class="alt">
+<p class="eyebrow">02 · Automations</p>
+<h2>What runs every morning before anyone logs in</h2>
+<div class="flow">
+<div class="step rise d1"><p class="mono" style="margin-bottom:12px">5:47 am · 1</p><h3>Sync</h3><p class="small">Team tracker and HubSpot deals, both ways.</p></div>
+<p class="arrow">→</p>
+<div class="step rise d2"><p class="mono" style="margin-bottom:12px">2</p><h3>Research</h3><p class="small">Events, news, competitors and the ICP list.</p></div>
+<p class="arrow">→</p>
+<div class="step rise d3"><p class="mono" style="margin-bottom:12px">3</p><h3>Size</h3><p class="small">Opportunity sizing for each open deal.</p></div>
+<p class="arrow">→</p>
+<div class="step on rise d4"><p class="mono" style="margin-bottom:12px;color:#9DB2F5">4</p><h3>Enrich</h3><p class="small" style="color:#DCE5FF">Fills empty CRM fields and adds notes. Never overwrites what a person typed.</p></div>
+</div>
+<div class="cards" style="margin-top:24px">
+<div class="card"><p class="tag">Weekdays, every 3 hours</p><h3>Hot account news</h3><p class="small">Breaking news on late-stage accounts, emailed to the team.</p></div>
+<div class="card"><p class="tag">Mondays</p><h3>Weekly BD update</h3><p class="small">A summary sent to leadership in the team chat.</p></div>
+<div class="card"><p class="tag">Daily</p><h3>Health check</h3><p class="small">Flags any job that failed or data that went stale.</p></div>
+</div>
+<div class="foot"><p>02 · BD Command Center</p></div>
+</section></div>
+
+<div class="slide"><section id="build">
+<p class="eyebrow">Buy or build</p>
+<h2>Why we built enrichment in-house</h2>
+<div class="cards" style="gap:32px">
+<div class="card rise d1" style="padding:48px"><p class="tag">What we needed</p><p class="num">Three gaps</p><p class="body" style="font-size:28px">Clean CRM data. Visibility across long, multi-stakeholder deals. Less manual account research.</p></div>
+<div class="card rise d2" style="padding:48px"><p class="tag">What buying costs</p><p class="num" style="color:#FF7A7A">~$45K / yr</p><p class="body" style="font-size:28px">What one enrichment and intelligence vendor quoted. Another wanted to replace the CRM entirely.</p></div>
+<div class="card blue rise d3" style="padding:48px"><p class="tag" style="color:#DCE5FF">What we built</p><p class="num">Our own job</p><p class="body" style="font-size:28px;color:#DCE5FF">Runs every morning on tools we already paid for. Fills empty fields, adds notes, never overwrites a person’s input.</p></div>
+</div>
+<p class="lede rise d4" style="margin-top:56px;color:#B4B6BA;width:1500px">Five vendor calls over three months. <span class="white">The market intelligence they sell is what the morning agents now produce for us.</span></p>
+<div class="foot"><p>Buy or build</p></div>
+</section></div>
+
+<div class="slide"><section id="g-segment" class="glow">
+<svg class="gfade0" aria-hidden="true" width="1664" height="175" viewBox="0 0 1664 175" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:128px;top:320px;width:1664px;height:175px"><defs><linearGradient id="fs-trk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B3B78"/><stop offset="1" stop-color="#6E93FF"/></linearGradient></defs><line x1="130" y1="87" x2="1534" y2="87" stroke="#6E93FF" stroke-opacity="0.22" stroke-width="16" stroke-linecap="round"/><line x1="130" y1="87" x2="1534" y2="87" stroke="url(#fs-trk)" stroke-width="4" stroke-linecap="round"/><circle cx="130" cy="87" r="7" fill="#DCE5FF"><animateMotion path="M0 0 L1404 0" dur="4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="130" cy="87" r="7" fill="#DCE5FF"><animateMotion path="M0 0 L1404 0" dur="4s" begin="1s" repeatCount="indefinite"/></circle><circle cx="130" cy="87" r="7" fill="#DCE5FF"><animateMotion path="M0 0 L1404 0" dur="4s" begin="2s" repeatCount="indefinite"/></circle><circle cx="130" cy="87" r="7" fill="#DCE5FF"><animateMotion path="M0 0 L1404 0" dur="4s" begin="3s" repeatCount="indefinite"/></circle></svg>
+<p class="eyebrow">03 · Webflow → HubSpot</p>
+<h2>Curious people, one click away</h2>
+<div class="flow" style="position:absolute;left:128px;top:320px;width:1664px;gap:91px">
+<div class="step rise d1"><p class="mono" style="margin-bottom:10px">1 · Website</p><h3 style="margin:0">Visit or form</h3></div>
+<div class="step rise d2"><p class="mono" style="margin-bottom:10px">2 · Team chat</p><h3 style="margin:0">Team is pinged</h3></div>
+<div class="step rise d3"><p class="mono" style="margin-bottom:10px">3 · HubSpot</p><h3 style="margin:0">Contact created</h3></div>
+<div class="step rise d4"><p class="mono" style="margin-bottom:10px">4 · Segment</p><h3 style="margin:0">Website visitors</h3></div>
+<div class="step on rise d5"><p class="mono" style="margin-bottom:10px;color:#9DB2F5">5 · Target</p><h3 style="margin:0">One-click email</h3></div>
+</div>
+<div class="rise d6" style="position:absolute;left:128px;top:560px;width:1664px">
+<h3 style="margin:0 0 14px">Targeting is a click, not a project</h3>
+<p class="body" style="width:1400px">Webflow is wired into HubSpot, so inbound interest files itself into segments the team can email in one click, with every send logged on the contact. Every link is tagged, so each deal traces back to the post or ad that started it.</p>
+</div>
+<div class="foot"><p>03 · Growth marketing</p></div>
+</section></div>
+
+<div class="slide"><section id="lessons" class="alt">
+<p class="eyebrow">What I learned</p>
+<h2>Three things I’d tell the next intern</h2>
+<div class="agenda">
+<div class="arow rise d1"><p class="n">01</p><p class="t">A dashboard is only useful if it says what to do</p><p class="d">Numbers nobody acts on are noise. The Command Center earned its place when it started answering “what should I do this week?”</p></div>
+<div class="arow rise d2"><p class="n">02</p><p class="t">Build on what you already pay for</p><p class="d">The tools we evaluated sold research and enrichment. AI agents on our existing stack produced the same for the cost of a few prompts.</p></div>
+<div class="arow rise d3" style="border-bottom:1px solid #2A2C31"><p class="n">03</p><p class="t">Never overwrite a human</p><p class="d">Every automation fills blanks and adds notes. The moment it edits what a person typed, the team stops trusting it.</p></div>
+</div>
+<div class="foot"><p>Sujas Nahar · Building the BD engine</p></div>
+</section></div>
+
+<div class="slide"><section id="close" class="full glow">
+<div style="position:absolute;left:128px;top:300px;width:1400px">
+<p class="eyebrow">Try it</p>
+<h1 style="font-size:96px">See the demo, read the code</h1>
+<p class="lede" style="margin-top:40px;color:#DADADA;font-size:36px"><span class="hi">Live demo</span> cyber-lucky99.github.io/bd-command-center-demo<br><span class="hi">Source</span> github.com/CYBER-LUCKY99/bd-command-center-demo<br><span class="hi">Say hello</span> sujasnahar09@gmail.com</p>
+</div>
+<div class="foot"><p>Sujas Nahar · Business Development</p><p>Thank you, RoboForce</p></div>
+</section></div>
+
+</div>
+<div id="nav"><button id="prev" type="button">← Prev</button><div id="dots"></div><span id="count"></span><button id="next" type="button">Next →</button></div>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')]; let i = 0;
+  const dots = document.getElementById('dots'); slides.forEach(() => dots.append(document.createElement('i')));
+  const fit = () => { const s = Math.min(innerWidth / 1920, (innerHeight - 50) / 1080); document.documentElement.style.setProperty('--s', s); };
+  const go = (n) => { i = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s, j) => { s.classList.toggle('cur', j === i); if (j === i) { s.querySelectorAll('.rise,.gfa,.gfade,.gfade0,.glamshot').forEach((e) => { e.style.animation = 'none'; e.offsetHeight; e.style.animation = ''; }); } }); [...dots.children].forEach((d, j) => d.classList.toggle('on', j === i)); document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length; location.hash = i + 1; };
+  addEventListener('keydown', (e) => { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); go(i + 1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); } });
+  document.getElementById('next').onclick = () => go(i + 1); document.getElementById('prev').onclick = () => go(i - 1);
+  addEventListener('resize', fit); fit(); go((parseInt(location.hash.slice(1)) || 1) - 1);
+  if (location.search.includes('print')) document.body.classList.add('noanim');
+})();
+</script>
+</body>
+</html>
