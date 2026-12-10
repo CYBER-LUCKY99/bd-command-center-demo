@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD Command Center</title>
+<meta name="claude:search" content="A business-development command center dashboard: pipeline funnel by stage, deal table, account cards, competitor landscape, ICP target list and an ROI calculator. Opens with a setup flow to load a HubSpot deals export or use sample data. Dark, data-dense dashboard, like a sales ops cockpit.">
+<meta name="description" content="A business-development command center: pipeline, account intel, competitor landscape, ICP targets and an ROI model. Bring your own HubSpot export or try it on sample data. By Sujas Nahar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#080808;--bg2:#0D0F14;--panel:#101114;--line:#2A2C31;--fg:#F2F2F2;--muted:#B4B6BA;--faint:#7C8187;--soft:#15171C;
+  --accent:#144CF4;--accent-hi:#6E93FF;--accent-soft:#101B45;--accent-line:#2B3B78;--ice:#DCE5FF;
+  --ok:#3DDC84;--warn:#F2B134;--bad:#FF6B6B;
+  --mono:'Geist Mono','Courier New',monospace;--sans:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r:16px;--r-sm:10px;
+}
+:root[data-theme=light]{color-scheme:light;--bg:#F4F5F8;--bg2:#FFFFFF;--panel:#FFFFFF;--line:#E1E4EC;--fg:#0B0F1A;--muted:#4A5270;--faint:#7C8187;--soft:#F0F2F7;--accent:#144CF4;--accent-hi:#1B4FD8;--accent-soft:#E6ECFF;--accent-line:#B9C8FF;--ice:#0B1E5C;--ok:#0A8F3C;--warn:#B57A00;--bad:#D23B3B}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;min-height:100vh;background-image:radial-gradient(ellipse 900px 520px at 70% -10%, #10225F 0%, transparent 60%)}
+:root[data-theme=light] body{background-image:radial-gradient(ellipse 900px 520px at 70% -10%, #DCE5FF 0%, transparent 60%)}
+a{color:inherit}
+b,strong{font-weight:600}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 28px 80px;display:flex;flex-direction:column;gap:24px}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-hi);margin:0 0 8px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+header h1{font-weight:400;font-size:44px;letter-spacing:-.02em;margin:0;line-height:1.05}
+.brief{margin:10px 0 0;color:var(--muted);font-size:17px;max-width:1000px;min-height:1.4em}
+.brief b{color:var(--fg);font-weight:500}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;font-family:var(--sans);font-weight:500;font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);white-space:nowrap;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent-hi)} .btn:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.pri:hover{background:#2B5FF7}
+.btn.sm{font-size:12px;padding:4px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.banner{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r-sm);padding:10px 16px;font-size:13px;color:var(--ice)}
+.banner a{text-decoration:underline}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{all:unset;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;color:var(--faint);border-bottom:2px solid transparent;white-space:nowrap;margin-bottom:-1px}
+.tab:hover{color:var(--muted)}
+.tab[aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent-hi)}
+.tab:focus-visible{outline:2px solid var(--accent-hi);outline-offset:-2px}
+.panel{display:flex;flex-direction:column;gap:24px}
+.panel[hidden]{display:none}
+h2{font-size:22px;font-weight:400;letter-spacing:-.01em;margin:0}
+h3{font-size:16px;font-weight:600;margin:0}
+.note{margin:6px 0 18px;color:var(--muted);font-size:14px;max-width:900px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0;position:relative}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:14px}
+.tile-l{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.tile-v{font-size:44px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:10px 0 6px}
+.tile-n{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:14px}
+@media (max-width:980px){.two{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);line-height:1.9;white-space:nowrap}
+.pill.hi{color:var(--warn);border-color:currentColor}.pill.bad{color:var(--bad);border-color:currentColor}.pill.ok{color:var(--ok);border-color:currentColor}.pill.blue{color:var(--accent-hi);border-color:var(--accent-line);background:var(--accent-soft)}
+.hot{font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:1px 7px;border-radius:999px;background:var(--bad);color:#fff;font-weight:500}
+/* lists */
+.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px;width:100%;transition:background .15s}
+.row:last-child{border-bottom:0}.row:hover{background:var(--soft)}.row:focus-visible{outline:2px solid var(--accent-hi)}
+.row-t{font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.row-s{font-size:13px;color:var(--muted);margin-top:3px}
+.row-r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;white-space:nowrap;color:var(--muted)}
+.amt{font-size:18px;color:var(--fg)}
+/* glance */
+.glance{display:flex;flex-direction:column;gap:4px}
+.gbar{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(7rem,11rem) minmax(0,1fr) 7.5rem;gap:12px;align-items:center;font-size:13px;padding:3px 6px;border-radius:8px;cursor:pointer}
+.gbar:hover{background:var(--soft)}.gbar:focus-visible{outline:2px solid var(--accent-hi)}
+.track{height:14px;position:relative;background:var(--soft);border-radius:4px}.track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}
+.gv{text-align:right;white-space:nowrap}.gv span{color:var(--faint)}
+/* funnel */
+.funnel{min-height:22rem;display:flex;flex-direction:column;align-items:center;gap:8px}
+.band{border-radius:var(--r-sm);padding:12px 16px;transition:opacity .25s;border:1px solid transparent}
+.band.dim{opacity:.3}.band.sel{outline:2px solid var(--ice);outline-offset:2px}
+.band-out{width:100%;background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.band-head{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;width:100%;cursor:pointer}
+.band-head:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.band-name{font-weight:600;font-size:15px}.band-stats{font-family:var(--mono);font-size:12px;letter-spacing:.04em;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{all:unset;cursor:pointer;display:inline-flex;gap:.4em;align-items:baseline;padding:3px 11px;border-radius:999px;background:rgba(8,8,8,.42);color:#F2F2F2;font-size:12px;border:1px solid rgba(255,255,255,.12);white-space:nowrap;transition:background .15s}
+.chip:hover{background:rgba(8,8,8,.7);border-color:rgba(255,255,255,.4)}.chip b{font-weight:600;color:#DCE5FF}
+.band-out .chip{background:var(--soft);color:var(--fg);border-color:var(--line)}.band-out .chip b{color:var(--muted)}
+.divider{width:100%;display:flex;align-items:center;gap:12px;margin:16px 0 4px;color:var(--faint);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+/* bar charts */
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:12px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chart{display:flex;flex-direction:column;gap:3px;min-height:19rem}
+.crow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(6.5rem,10rem) 1fr;align-items:center;gap:12px;padding:4px 6px;border-radius:8px;cursor:pointer;font-size:13px;transition:opacity .25s,background .15s}
+.crow:hover{background:var(--soft)}.crow:focus-visible{outline:2px solid var(--accent-hi)}
+.crow.dim{opacity:.3}.crow.sel{background:var(--soft);outline:1px solid var(--accent-hi)}
+.clabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow.muted .clabel,.crow.muted .blbl{color:var(--faint)}
+.barea{display:flex;align-items:center;gap:8px;min-width:0;height:18px}
+.bar{position:relative;height:100%;border-radius:4px;flex:none;background:var(--accent-soft);border:1px solid var(--accent-line)}
+.bar-in{position:absolute;left:-1px;top:-1px;bottom:-1px;border-radius:4px;background:var(--accent)}
+.crow.muted .bar{background:var(--soft);border-color:var(--line)}.crow.muted .bar-in{background:#4A4D52}
+.blbl{white-space:nowrap;font-family:var(--mono);font-size:12px}.blbl span{color:var(--faint)}
+.tip{position:absolute;z-index:5;background:var(--bg2);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:8px 12px;font-size:12px;pointer-events:none;white-space:nowrap}
+.tip[hidden]{display:none}.tip-h{color:var(--accent-hi);margin-bottom:3px;font-weight:500}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.vlabel{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+select,input[type=search],input[type=number],input[type=text],textarea{font:inherit;font-weight:400;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg2);color:var(--fg)}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent-hi);outline-offset:1px}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+/* tables */
+.tbox{overflow:auto;max-height:34rem;min-height:6rem}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+td:first-child{color:var(--fg);font-weight:500}
+.num{text-align:right}
+th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--accent-hi)}
+th[aria-sort=ascending] button::after{content:" ▲"}th[aria-sort=descending] button::after{content:" ▼"}
+tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--soft)}
+tr.muted td{color:var(--faint)}
+.dealbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.count{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.empty{font-size:13px;color:var(--faint);padding:14px 0}
+/* events */
+.ev{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev-d{text-align:center;border:1px solid var(--line);border-radius:8px;padding:3px 0 5px;line-height:1.1;background:var(--bg2)}
+.ev-d small{display:block;font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--faint)}.ev-d b{font-weight:400;font-size:20px}
+.ev-n{font-weight:500}.ev-s{font-size:13px;color:var(--muted)}
+/* news */
+.hl-lead{border:1px solid var(--accent-line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;background:linear-gradient(135deg,var(--accent-soft),var(--panel) 70%)}
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:14px}
+.hl-item{border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--bg2)}
+.hl-title{margin:0;font-size:15px;font-weight:600;line-height:1.3}.hl-lead .hl-title{font-size:24px;font-weight:500;letter-spacing:-.01em}
+.hl-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--faint)}
+.hl-sum{margin:0;font-size:13px;color:var(--muted)}.hl-lead .hl-sum{font-size:15px}
+.hl-why{margin:0;font-size:13px;color:var(--ice);border-left:2px solid var(--accent-hi);padding-left:10px}
+:root[data-theme=light] .hl-why{color:var(--fg)}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:12px}
+.nw{border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg2)}
+.nw p{margin:0;font-size:13px;color:var(--muted)}
+.cg{padding:12px 14px;border-left:3px solid var(--warn);background:var(--soft);border-radius:8px;font-size:13px;white-space:pre-wrap;color:var(--fg)}
+/* competitors */
+.cp-map{overflow-x:auto}.cp-grid{display:grid;grid-template-columns:minmax(9rem,1.1fr) repeat(3,minmax(8rem,1fr));gap:6px;min-width:34rem}
+.cp-gh{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:2px 4px}.cp-gl{font-size:13px;font-weight:600;padding:8px 4px}
+.cp-cell{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;padding:6px;border:1px solid var(--line);border-radius:8px;min-height:2.4rem;background:var(--bg2)}
+.cp-name{all:unset;cursor:pointer;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.cp-name.high{border-color:var(--bad);color:var(--bad)}.cp-name.medium{border-color:var(--warn);color:var(--warn)}.cp-name:hover{background:var(--soft)}
+.cp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:14px}
+.cp-card{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
+.cp-card p{margin:0;font-size:13px;color:var(--muted)}
+.cp-ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cp-grp{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-left:auto}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0;font-size:13px}.dl dt{color:var(--faint)}.dl dd{margin:0;color:var(--muted)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.fchip:hover{border-color:var(--accent-hi)}
+.fchip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cp-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
+/* ICP */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:14px}
+.tier{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;font-size:13px;background:var(--bg2)}
+.tier b{font-size:15px}.tier p{margin:0;color:var(--muted)}.trig{color:var(--faint)}
+/* ROI */
+.roi{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.roi{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px 14px;margin:0 0 12px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
+legend{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-hi);padding:0 6px}
+.field{display:flex;flex-direction:column;gap:4px}
+.flab{display:flex;justify-content:space-between;gap:10px;font-size:13px}.unit{color:var(--faint);font-family:var(--mono);font-size:11px}
+.field input{width:100%}
+.src{font-size:12px;color:var(--faint)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 16px;background:var(--bg2)}
+.stat small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.stat b{display:block;font-weight:400;font-size:30px;letter-spacing:-.02em;line-height:1.2;margin-top:4px}
+.stat.hl b{color:var(--accent-hi)}
+.oh{margin:16px 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+/* dialogs */
+dialog{width:min(32rem,calc(100vw - 2rem));max-height:min(46rem,calc(100vh - 2rem));padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--fg);box-shadow:0 30px 90px rgba(0,0,0,.6);font-family:var(--sans);font-weight:300}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.ac-h{display:flex;justify-content:space-between;gap:10px;padding:24px 24px 12px}
+.ac-h h3{font-weight:400;font-size:28px;letter-spacing:-.02em;margin:0}
+.ac-sub{font-size:13px;color:var(--faint)}.ac-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ac-x{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--faint)}.ac-x:hover{background:var(--soft);color:var(--fg)}
+.ac-tabs{display:flex;gap:2px;padding:0 16px;border-bottom:1px solid var(--line)}
+.ac-tab{all:unset;cursor:pointer;padding:10px 10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border-bottom:2px solid transparent;display:inline-flex;gap:6px;align-items:center;margin-bottom:-1px}
+.ac-tab[aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent-hi)}
+.ac-body{overflow:auto;padding:16px 24px;flex:1;font-size:14px}.ac-body p{margin:0 0 10px;color:var(--muted)}
+.ac-hh{margin:16px 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.next{border-left:3px solid var(--ok);background:var(--soft);border-radius:8px;padding:10px 14px;color:var(--fg)}
+.next small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.points{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
+.risk{border:1px solid var(--line);border-left:3px solid var(--bad);border-radius:8px;padding:10px 14px;margin-bottom:8px;background:var(--panel)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.out div{background:var(--panel);padding:10px 14px}.out small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}.out b{font-weight:400;font-size:22px;letter-spacing:-.01em}
+.ac-foot{border-top:1px solid var(--line);padding:12px 24px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.ac-foot .ac-sub{margin-left:auto}
+.thread{position:relative;display:flex;flex-direction:column;gap:14px;padding-left:1.1rem}
+.thread::before{content:"";position:absolute;left:.3rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line)}
+.post{position:relative}.post::before{content:"";position:absolute;left:-1.05rem;top:.3rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--bg2);border:2px solid var(--faint)}
+.post.risk::before{border-color:var(--bad)}.post.win::before,.post.milestone::before{border-color:var(--ok)}
+.post-d{font-size:12px;color:var(--faint);display:flex;gap:8px;align-items:center}.post-h{font-weight:500;margin:3px 0;color:var(--fg)}
+/* setup wizard */
+dialog.setup{width:min(44rem,calc(100vw - 2rem));max-height:min(52rem,calc(100vh - 2rem))}
+.su-h{padding:28px 28px 8px}
+.su-h h3{font-weight:400;font-size:32px;letter-spacing:-.02em;margin:0 0 6px}
+.su-steps{display:flex;gap:4px;padding:0 28px 16px}
+.su-steps i{flex:1;height:2px;background:var(--line)}.su-steps i.on{background:var(--accent-hi)}
+.su-body{overflow:auto;padding:8px 28px 20px;flex:1}
+.su-body p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:10px;margin:10px 0 16px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px;display:flex;flex-direction:column;gap:4px;background:var(--panel);transition:border-color .15s}
+.opt:hover{border-color:var(--accent-hi)}.opt[aria-pressed=true]{border-color:var(--accent-hi);background:var(--accent-soft)}
+.opt b{font-size:15px}.opt span{font-size:12px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:10px 14px}
+.fgrid label,.su-body label.full{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--faint);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.fgrid input,.fgrid select,.su-body textarea{font-family:var(--sans);text-transform:none;letter-spacing:0;width:100%}
+.su-body textarea{min-height:7rem;resize:vertical}
+.drop{border:1px dashed var(--accent-line);border-radius:var(--r-sm);padding:18px;text-align:center;background:var(--accent-soft);color:var(--ice);font-size:13px;cursor:pointer}
+.drop.ok{border-style:solid;border-color:var(--ok);color:var(--fg)}
+.steps-list{margin:0 0 12px;padding-left:1.2rem;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:4px}
+.cprow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 7rem 2rem;gap:8px;align-items:center;margin-bottom:8px}
+.cprow input,.cprow select{width:100%;padding:7px 10px;font-size:13px}
+.cprow .x{all:unset;cursor:pointer;color:var(--faint);text-align:center}.cprow .x:hover{color:var(--bad)}
+.su-foot{border-top:1px solid var(--line);padding:14px 28px 18px;display:flex;gap:10px;align-items:center}
+.su-foot .spacer{flex:1}
+.su-foot .mono{font-size:11px}
+footer{color:var(--faint);font-size:13px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lock{font-size:12px;color:var(--faint);display:inline-flex;gap:6px;align-items:center}
+[hidden]{display:none!important}
+.embed .banner,.embed .topbar,.embed .tabs,.embed footer{display:none}.embed .wrap{padding:16px 20px 40px;gap:16px}.embed body{background-image:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner" id="banner"><span id="banner-text"><b>Sample data.</b> Every company, deal and number is invented. Press <b>Set up</b> to load your own HubSpot export.</span><span>Built by <a href="https://www.linkedin.com/in/sujasnahar" target="_blank" rel="noopener">Sujas Nahar</a> · <a href="https://github.com/CYBER-LUCKY99/bd-command-center-demo" target="_blank" rel="noopener">Source</a> · <a href="deck/" target="_blank" rel="noopener">Slides</a></span></div>
+  <div class="topbar">
+    <header id="top">
+      <p class="eyebrow" id="eyebrow">BD Command Center</p>
+      <h1 id="title">What's happening in BD right now</h1>
+      <p class="brief" id="brief"></p>
+    </header>
+    <div class="actions"><button class="btn" id="setup-btn" type="button">Set up</button><button class="btn" id="theme" type="button">Light mode</button></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" type="button" data-tab="overview" aria-selected="true">Highlights</button>
+    <button class="tab" role="tab" type="button" data-tab="pipeline" aria-selected="false">Pipeline</button>
+    <button class="tab" role="tab" type="button" data-tab="events" aria-selected="false">Events</button>
+    <button class="tab" role="tab" type="button" data-tab="news" aria-selected="false">News &amp; congrats</button>
+    <button class="tab" role="tab" type="button" data-tab="competitors" aria-selected="false">Competitors</button>
+    <button class="tab" role="tab" type="button" data-tab="icp" aria-selected="false">ICP</button>
+    <button class="tab" role="tab" type="button" data-tab="roi" aria-selected="false">ROI</button>
+  </nav>
+
+  <section class="panel" id="overview" role="tabpanel">
+    <section class="card">
+      <div class="toolbar" style="justify-content:space-between"><div><p class="eyebrow">Market</p><h2>Top robotics news</h2></div><div class="chiprow" id="hl-chips"></div></div>
+      <p class="note">The biggest stories of the last few weeks, most important first. In production an AI agent researched these twice a week.</p>
+      <div id="hl-news"></div>
+    </section>
+    <div class="two">
+      <section class="card"><p class="eyebrow">Competition</p><h2>Competitor moves</h2><p class="note">Newest moves by High and Medium threat competitors.</p><div id="hl-comp"></div></section>
+      <section class="card"><p class="eyebrow">Calendar</p><h2>Coming up</h2><p class="note">Dated events in the next 45 days.</p><div id="next-events"></div></section>
+    </div>
+    <div class="two">
+      <section class="card"><p class="eyebrow">Pipeline</p><h2>At a glance</h2><p class="note">Open deals by stage: count and amount. Click a stage to open it in the Pipeline tab.</p><div class="glance" id="glance"></div></section>
+      <section class="card"><p class="eyebrow">Accounts</p><h2>Latest account news</h2><p class="note">Newest intel on open deals, hot items first. Click a company for its account card.</p><div id="acct-news"></div></section>
+    </div>
+  </section>
+
+  <section class="panel" id="pipeline" role="tabpanel" hidden>
+    <header><p class="eyebrow">Pipeline</p><h2 style="font-size:30px">By stage</h2><p class="brief" id="takeaway"></p></header>
+    <div class="toolbar"><label class="vlabel" for="vsel">Industry</label><select id="vsel"><option value="">All industries</option></select><div class="filters" id="filters"></div></div>
+    <section class="tiles" id="tiles">
+      <div class="card"><div class="tile-l">Open pipeline value</div><div class="tile-v" id="t-open">—</div><div class="tile-n">Sum of amounts, excl. closed-lost and paused</div></div>
+      <div class="card"><div class="tile-l">Probability-adjusted</div><div class="tile-v" id="t-adj">—</div><div class="tile-n">Weighted by stage probability</div></div>
+      <div class="card"><div class="tile-l">Open deals</div><div class="tile-v" id="t-count">—</div><div class="tile-n" id="t-count-n">Across all open stages</div></div>
+      <div class="card"><div class="tile-l">Out of the funnel</div><div class="tile-v" id="t-lost">—</div><div class="tile-n">Closed lost and paused deals</div></div>
+    </section>
+    <section class="card"><p class="eyebrow">Funnel</p><h2>Every open stage</h2><p class="note">Each band is an open stage: deals, total amount and probability-adjusted value. Click a band to filter; click a company for its scenario, intel, risks and ROI.</p><div class="funnel" id="funnel"></div></section>
+    <div class="grid2">
+      <section class="card" id="value-card"><p class="eyebrow">Value</p><h2>Deal value by stage</h2><p class="note">Full amount, with the probability-adjusted value inside it.</p><div class="legend"><span><i class="sw" style="background:var(--accent-soft);border:1px solid var(--accent-line)"></i>Amount</span><span><i class="sw" style="background:var(--accent)"></i>Probability-adjusted</span></div><div class="chart" id="value-bars"></div><div class="tip" hidden></div></section>
+      <section class="card" id="count-card"><p class="eyebrow">Count</p><h2>Deals by stage</h2><p class="note">Deals currently in each stage.</p><div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Deals</span></div><div class="chart" id="count-bars"></div><div class="tip" hidden></div></section>
+    </div>
+    <section class="card" id="vert-card"><p class="eyebrow">Verticals</p><h2>Open pipeline by vertical</h2><p class="note">Open deals only. Click a vertical to filter everything.</p><div class="legend"><span><i class="sw" style="background:var(--accent-soft);border:1px solid var(--accent-line)"></i>Amount</span><span><i class="sw" style="background:var(--accent)"></i>Probability-adjusted</span></div><div class="chart" id="vert-bars" style="min-height:10rem"></div><div class="tip" hidden></div></section>
+    <section class="card"><p class="eyebrow">Deals</p><h2>Every deal</h2><p class="note">Click a heading to sort; search matches name, type, vertical, stage or the latest note. Click a row for the account card.</p>
+      <div class="dealbar"><input type="search" id="q" placeholder="Search deals" aria-label="Search deals"><span class="count" id="dcount"></span></div>
+      <div class="tbox"><table id="deals"><thead><tr>
+        <th aria-sort="none"><button type="button" data-sort="name">Deal</button></th><th aria-sort="none"><button type="button" data-sort="type">Type</button></th><th aria-sort="none"><button type="button" data-sort="vertical">Vertical</button></th><th aria-sort="ascending"><button type="button" data-sort="stage">Stage</button></th><th class="num" aria-sort="none"><button type="button" data-sort="prob">Prob.</button></th><th class="num" aria-sort="none"><button type="button" data-sort="amount">Amount</button></th><th class="num" aria-sort="none"><button type="button" data-sort="adj">Adjusted</button></th><th aria-sort="none"><button type="button" data-sort="noteDate">Last note</button></th><th>Latest update</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+  </section>
+
+  <section class="panel" id="events" role="tabpanel" hidden>
+    <section class="card"><p class="eyebrow">Events</p><h2>Upcoming</h2><p class="note">Scored 0–100 on fit with the BD plan. "Going" counts team RSVPs. In production this list was researched weekly by an AI agent.</p>
+      <div class="tbox"><table id="evtable"><thead><tr><th>Date</th><th>Event</th><th>Category</th><th>Location</th><th class="num">Score</th><th class="num">Going</th></tr></thead><tbody></tbody></table></div></section>
+  </section>
+
+  <section class="panel" id="news" role="tabpanel" hidden>
+    <section class="card"><p class="eyebrow">Accounts</p><h2>News &amp; congrats</h2><p class="note">Researched per pipeline company. A ready-to-send congrats note is drafted whenever there is a good occasion.</p>
+      <div class="chiprow" id="nf"><button class="fchip" type="button" data-nf="congrats" aria-pressed="true">Congrats ready</button><button class="fchip" type="button" data-nf="risk" aria-pressed="false">Risks</button><button class="fchip" type="button" data-nf="all" aria-pressed="false">All accounts</button></div>
+      <div class="news" id="newsgrid" style="margin-top:16px"></div></section>
+  </section>
+
+  <section class="panel" id="competitors" role="tabpanel" hidden>
+    <section class="card"><div class="toolbar" style="justify-content:space-between"><div><p class="eyebrow">Competition</p><h2>Landscape</h2></div><button class="btn sm" id="edit-comp" type="button">Edit competitors</button></div><p class="note" id="cp-note">Companies selling into the same work. Threat is <b>High</b> when they do the same job in the same industry with real deployments, <b>Medium</b> when adjacent, <b>Low</b> when general-purpose or far off.</p>
+      <div class="tiles" id="cp-tiles" style="margin-bottom:16px"></div>
+      <div class="cp-map" id="cp-map"></div>
+      <div class="cp-bar"><div class="chiprow" id="cp-threat"></div><input type="search" id="cp-q" placeholder="Search companies" aria-label="Search companies"></div>
+      <div class="cp-list" id="cp-list"></div></section>
+  </section>
+
+  <section class="panel" id="icp" role="tabpanel" hidden>
+    <section class="card"><p class="eyebrow">Ideal customer profile</p><h2 id="icp-h">Who to sell to first</h2><p class="note" id="icp-note">Solar comes first because it holds the largest share of late-stage deals and the only signed contract.</p>
+      <div class="tiers" id="tiers">
+        <div class="tier"><b>Tier 1 · Utility-scale solar EPCs</b><p>Self-perform EPCs that build hundreds of MW a year, run their own module crews and bid fixed-price. Buyers: VP Operations, Innovation, Safety, Preconstruction.</p><p class="trig">Triggers: mass hiring of installers, new multi-GW frameworks, an innovation team, heat-safety rules.</p></div>
+        <div class="tier"><b>Tier 2 · Lookalikes of our accounts</b><p>IPPs and owners, tracker OEMs and global E&amp;C firms that can mandate the robot, co-fund pilots or introduce their EPCs.</p><p class="trig">Qualifies with ≥1 GW in development, a named innovation team and influence over EPC selection.</p></div>
+        <div class="tier"><b>Tier 3 · Adjacent markets</b><p>Same outdoor pick-place-fasten job at scale with scarce labor: battery storage and data-center construction first, then grid, shipbuilding and mining.</p><p class="trig">One Tier 1 EPC win can open BESS, data centers and transmission in the same account.</p></div>
+      </div></section>
+    <section class="card"><p class="eyebrow">Targets</p><h2>Target accounts</h2><p class="note">Lookalike targets checked against the CRM. In production a morning job added buying signals and new lookalikes every week.</p>
+      <div class="tiles" id="icp-tiles" style="margin-bottom:16px"></div>
+      <div class="cp-bar" style="margin-top:0"><div class="chiprow" id="icp-tier"></div><div class="chiprow" id="icp-hs"></div><input type="search" id="icp-q" placeholder="Search companies" aria-label="Search companies"></div>
+      <div class="tbox"><table id="icp-table"><thead><tr><th>Company</th><th>Tier</th><th>Sector</th><th>Size</th><th>In CRM</th><th>Latest buying signal</th><th>Way in</th></tr></thead><tbody></tbody></table></div></section>
+  </section>
+
+  <section class="panel" id="roi" role="tabpanel" hidden>
+    <section class="card"><p class="eyebrow">ROI</p><h2>Customer ROI and what we can win</h2><p class="note">Pick a use case to load sample numbers, then type the customer's own. Part 1 is the customer's ROI on one job; part 2 sizes how much we can win from that customer per year.</p>
+      <div class="toolbar" style="margin-bottom:18px"><label class="vlabel" for="case">Use case</label><select id="case"></select><span class="src" id="case-src"></span></div>
+      <div class="roi">
+        <div>
+          <fieldset><legend>The job</legend>
+            <div class="field"><label class="flab" for="i-lines">Number of lines or rows <span class="unit">count</span></label><input type="number" id="i-lines" min="1"></div>
+            <div class="field"><label class="flab" for="i-units">Units per line <span class="unit">count</span></label><input type="number" id="i-units" min="1"></div>
+          </fieldset>
+          <fieldset><legend>Today, with a crew</legend>
+            <div class="field"><label class="flab" for="i-workers">Workers <span class="unit">people</span></label><input type="number" id="i-workers" min="1"></div>
+            <div class="field"><label class="flab" for="i-wspeed">Units per worker-hour <span class="unit">units/h</span></label><input type="number" id="i-wspeed" min="0.1" step="0.1"></div>
+            <div class="field"><label class="flab" for="i-labor">Loaded labor cost <span class="unit">$/h</span></label><input type="number" id="i-labor" min="1"></div>
+          </fieldset>
+          <fieldset><legend>With robots</legend>
+            <div class="field"><label class="flab" for="i-robots">Robots <span class="unit">count</span></label><input type="number" id="i-robots" min="1"></div>
+            <div class="field"><label class="flab" for="i-rspeed">Units per robot-hour <span class="unit">units/h</span></label><input type="number" id="i-rspeed" min="0.1" step="0.1"></div>
+            <div class="field"><label class="flab" for="i-price">Robot price <span class="unit">$/robot/month</span></label><input type="number" id="i-price" min="1"></div>
+            <div class="field"><label class="flab" for="i-hours">Working hours per day <span class="unit">h</span></label><input type="number" id="i-hours" min="1" max="24"></div>
+          </fieldset>
+          <fieldset><legend>Opportunity</legend>
+            <div class="field"><label class="flab" for="i-jobs">Jobs like this per year <span class="unit">count</span></label><input type="number" id="i-jobs" min="1"></div>
+            <div class="field"><label class="flab" for="i-win">Share we can win <span class="unit">%</span></label><input type="number" id="i-win" min="0" max="100"></div>
+          </fieldset>
+        </div>
+        <div>
+          <div class="oh" style="margin-top:0">Part 1 · Customer ROI on one job</div>
+          <div class="stats" id="roi-out1"></div>
+          <div class="oh">Part 2 · What we can win from this customer</div>
+          <div class="stats" id="roi-out2"></div>
+          <div class="oh">Cost comparison</div>
+          <div class="chart" id="roi-chart" style="min-height:4rem"></div>
+          <p class="src" style="margin-top:14px">Crew days = lines × units ÷ (workers × speed × hours). Robot days use the same shape. Crew cost = days × hours × workers × $/h. Robot cost = robots × price × (days ÷ 22). Savings = crew cost − robot cost.</p>
+        </div>
+      </div></section>
+    <section class="card"><p class="eyebrow">Every customer</p><h2>Opportunity per open deal</h2><p class="note">Sized from the numbers we know about each one (sites × 4 jobs a year, robots at first deployment). Deals with no numbers yet use their use-case sample and say "Sample". Click a deal to open it in the calculator above.</p>
+      <div class="tbox"><table id="roi-all"><thead><tr><th>Deal</th><th>Use case</th><th>Stage</th><th class="num">Saves</th><th class="num">Win / year</th><th class="num">Fleet at scale</th><th>Confidence</th></tr></thead><tbody></tbody></table></div></section>
+  </section>
+
+  <footer><span>Built by Sujas Nahar. The production version at RoboForce connected to HubSpot through MCP, with scheduled AI agents refreshing news, competitors, events, ICP targets and deal research every morning.</span><span class="lock">🔒 Your data stays in this browser. Nothing is uploaded.</span></footer>
+</div>
+
+<dialog class="ac" id="ac" aria-labelledby="ac-title">
+  <div class="ac-h"><div style="min-width:0"><h3 id="ac-title"></h3><div class="ac-sub" id="ac-sub"></div><div class="ac-meta" id="ac-meta"></div></div><button class="ac-x" id="ac-x" type="button" aria-label="Close">✕</button></div>
+  <div class="ac-tabs" id="ac-tabs" role="tablist"></div>
+  <div class="ac-body" id="ac-body"></div>
+  <div class="ac-foot" id="ac-foot"></div>
+</dialog>
+
+<dialog class="setup" id="setup" aria-labelledby="su-title">
+  <div class="su-h"><p class="eyebrow" id="su-eyebrow">Set up · Step 1 of 3</p><h3 id="su-title">Where does your pipeline live?</h3></div>
+  <div class="su-steps" id="su-steps"><i class="on"></i><i></i><i></i></div>
+  <div class="su-body" id="su-body"></div>
+  <div class="su-foot"><button class="btn" id="su-back" type="button">Back</button><span class="spacer"></span><span class="mono" id="su-hint"></span><button class="btn" id="su-skip" type="button">Keep sample data</button><button class="btn pri" id="su-next" type="button">Continue</button></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="setup.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
